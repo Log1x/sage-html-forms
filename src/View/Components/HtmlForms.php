@@ -59,6 +59,10 @@ class HtmlForms extends Component
      */
     public function render()
     {
-        return $this->view('HtmlForms::components.html-forms');
+
+        $view = apply_filters('log1x/sage-html-forms/view', 'HtmlForms::components.html-forms');
+
+        return $this->view($view);
+
     }
 }

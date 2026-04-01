@@ -22,6 +22,13 @@ class HtmlForms extends Component
     public $hidden;
 
     /**
+     * Plugin settings.
+     *
+     * @var array
+     */
+    public $pluginSettings;
+
+    /**
      * Create the component instance.
      *
      * @param  int  $form
@@ -36,6 +43,7 @@ class HtmlForms extends Component
     ) {
         $this->form = hf_get_form($form);
         $this->hidden = $hidden;
+        $this->pluginSettings = hf_get_settings();
 
         $this->form->attributes = collect($this->form->messages)->merge(
             collect($messages)->keyBy(function ($value, $key) {
